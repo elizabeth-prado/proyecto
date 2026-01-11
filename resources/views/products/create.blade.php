@@ -1,0 +1,63 @@
+@extends('layouts.app')
+
+@section('title', 'Crear Producto')
+
+@section('content')
+<div class="card">
+    <h2>
+        <i class="fas fa-plus-circle"></i>
+        Crear Nuevo Producto
+    </h2>
+
+    <form action="{{ route('products.store') }}" method="POST" style="margin-top: 20px;">
+        @csrf
+
+        <div class="form-group">
+            <label for="nombre">
+                <i class="fas fa-tag"></i> Nombre del Producto *
+            </label>
+            <input type="text" name="nombre" id="nombre" class="form-control" value="{{ old('nombre') }}" required placeholder="Ingrese el nombre del producto">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="form-group">
+                <label for="precio">
+                    <i class="fas fa-dollar-sign"></i> Precio *
+                </label>
+                <input type="number" name="precio" id="precio" class="form-control" step="0.01" min="0" value="{{ old('precio') }}" required placeholder="0.00">
+            </div>
+
+            <div class="form-group">
+                <label for="stock">
+                    <i class="fas fa-warehouse"></i> Stock *
+                </label>
+                <input type="number" name="stock" id="stock" class="form-control" min="0" value="{{ old('stock') }}" required placeholder="0">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="category_id">
+                <i class="fas fa-folder"></i> Categoría
+            </label>
+            <select name="category_id" id="category_id" class="form-control">
+                <option value="">Seleccione una categoría (opcional)</option>
+                @foreach($categories as $category)
+                    <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>
+                        {{ $category->nombre }}
+                    </option>
+                @endforeach
+            </select>
+            <span class="help-text">Asigne una categoría para organizar mejor sus productos</span>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success">
+                <i class="fas fa-save"></i> Guardar Producto
+            </button>
+            <a href="{{ route('products.index') }}" class="btn btn-secondary">
+                <i class="fas fa-times"></i> Cancelar
+            </a>
+        </div>
+    </form>
+</div>
+@endsection
